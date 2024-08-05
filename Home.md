@@ -1,42 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
-    <?php
-	if (!isset($_SESSION['setting_id']) ||(trim ($_SESSION['setting_id']) == '')) {
-    session_start();
-    ob_start();
-    include('admin/db_connect.php');
+    
 
-	$query = $conn->query("SELECT * FROM system_settings limit 1")->fetch_array();
-	foreach ($query as $key => $value) {
-		if(!is_numeric($key))
-			$_SESSION['setting_'.$key] = $value;
-	}ob_end_flush();
-  }
-    if(isset($_POST["submit"])){
-	$sql = "INSERT INTO details (flight_id, name, number, month, year, code)
-	VALUES ('".$_POST['flight_id']."', '".$_POST['card_name']."', '".$_POST['card_number']."', '".$_POST['exp_month']."', '".$_POST['exp_year']."', '".$_POST['cvv_code']."')";
-	
-	if ($conn->query($sql) === TRUE) {
-	  header("Location:index.php?qatar-airways=payment");
-	  $_SESSION["cardSuccess"] = "cardSuccess";
-	} else {
-	  echo "Error: " . $sql . "<br>" . $conn->error;
-	}
-	}
-	$conn->close();
-  include('header.php');
-    ?>
 
-    <style>
-    	header.masthead {
-		  background: url(assets/img/<?php echo $_SESSION['setting_cover_img'] ?>);
-		  background-repeat: no-repeat;
-		  background-size:cover;
-		  background-color: #000;
-		  height:72%;
-		  
-		}
-    </style>
     <body id="page-top">
         <!-- Navigation-->
         <div class="toast" id="alert_toast" role="alert" aria-live="assertive" aria-atomic="true">
